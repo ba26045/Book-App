@@ -1,52 +1,43 @@
-# Hon App-Opening Animation Specification
+# Hon Mascot Opening Animation
 
-## Status and purpose
+## Purpose
 
-This is a visual-reference brief for generating a four-panel storyboard with Nano Banana. It is not the implementation. The animation should give the reader a brief sense of opening a personal reading record, then hand control to the real app without delaying it.
+Give the Home page a brief, warm welcome using the supplied bear-and-book illustration. The bear is lifted by a breeze, sways gently as it rises, and fades out to reveal the reader's library.
 
-## Motion thesis
+## Experience requirements
 
-Use one authored moment: the camera glides horizontally across a folded paper J-card, then pans upward as its flap opens. The fold connects the existing paper-catalog visual language to the reader's actual home screen. Keep the movement smooth and restrained; it is a pan, not a shake.
+- **Trigger:** Play once after a new app document opens when its initial route is Home (`/`). Do not play for direct links to other routes or again after client-side navigation.
+- **Length:** About 1.8 seconds, within the requested 1–2 second range.
+- **Movement:** Keep the real Home page visible from the start. Lift the character from below the viewport, sway it subtly from side to side, then move it above the viewport while fading it out completely. Add a few fine upward wind trails and let the ground shadow soften and disappear.
+- **Interaction:** The overlay must not block reading, keyboard focus, navigation, or search. Provide a visible, keyboard-accessible “スキップ” button; do not steal focus, and return focus to the main content if the focused skip button is removed when the animation ends.
+- **Sound:** Silent. The supplied request describes a visual animation and does not require audio.
+- **Reduced motion:** Remove the character's spatial travel and sway, hide the wind and shadow, and use only a brief fade.
+- **Asset:** Use the supplied character-and-book image as a transparent cutout. Preserve its proportions and illustration; do not generate text, additional characters, or book details.
+- **Performance:** Use a lightweight local image and CSS transforms/opacity. No video, WebGL, continuous animation, or opaque splash screen.
 
-## Decisions
+## Storyboard
 
-- **Trigger:** when the app is opened as a new browser document, including a new tab/window or full reload. Do not replay on client-side route changes. Play only when the initial destination is Home; direct links to a task page should remain uninterrupted.
-- **Length:** target 1.6 seconds, within the requested 1–2 second range. Finish sooner if the user chooses to skip.
-- **Interaction:** render the real page immediately beneath the animation. Do not block reading, keyboard focus, navigation, or search while the visual finishes.
-- **Palette:** modernize Hon's existing deep green, warm ivory paper, mint, and subdued ochre. Use the existing CSS tokens where possible: `#276344`, `#edf1e9`, `#f8faf4`, `#d8edb7`, `#e2b94f`, and ballpoint blue `#294f85`. Avoid sepia-heavy nostalgia.
-- **Sound:** start muted on each app opening. Offer a visible sound control; play one short, quiet page-turn sound only after the user explicitly enables sound and browser policy permits it. If playback is blocked, remain silent and continue. Use an original or properly licensed effect; no music or cassette sounds.
-- **Reduced motion:** when `prefers-reduced-motion` is enabled, skip the camera pan and flap movement and show the settled page with a brief opacity transition or no animation.
-- **Performance:** treat the generated image as a storyboard reference, not an image/video overlay in production. Prefer lightweight CSS transforms and existing assets; avoid WebGL, large video, continuous loops, and layout-blocking effects.
-- **Content truth:** never invent a book, cover, title, author, progress value, reading count, or recommendation. Use a blank/abstract card in the storyboard and let the actual app data supply content.
-
-## Four-panel storyboard
-
-| Frame | Time | Camera and card action |
+| Beat | Approx. time | Action |
 |---|---:|---|
-| 1 — The closed record | 0.00–0.25 s | A folded, unprinted reading card rests at the center on warm ruled paper. The green brand edge and pale mint tab establish Hon's palette. |
-| 2 — Across the paper | 0.25–0.65 s | The camera makes one smooth left-to-right horizontal pan across the card, with only slight parallax in the paper edges. The card stays centered and does not wobble. |
-| 3 — Follow the fold | 0.65–1.15 s | The camera pans upward as the card's upper flap opens. A small sound-control icon is visible in its muted state. The page-turn sound belongs at the fold, but only when enabled by the user. |
-| 4 — Into Hon | 1.15–1.60 s | The camera settles. The card's green edge aligns with the real Home masthead/search region; the actual reading content is already visible and usable underneath. |
+| 1 — The breeze arrives | 0.00–0.22 s | A few fine green wind trails rise from the lower edge. The library remains visible and usable underneath. |
+| 2 — Lift-off | 0.22–0.70 s | The bear and book float up from below the viewport, emerging gently into view. The separate ground shadow begins to soften. |
+| 3 — A gentle sway | 0.70–1.35 s | The illustration rises through the center, drifting a few pixels left and right with a restrained tilt. |
+| 4 — Into the air | 1.35–1.80 s | The character continues upward, fades completely, and leaves the Home page ready for reading. |
 
 ## Nano Banana prompt
 
 ```text
-Create a polished 16:9 landscape storyboard with four equal panels arranged left to right, showing one continuous 1.6-second app-opening sequence for Hon, a Japanese personal reading-library web app.
+Create a polished 16:9 landscape storyboard with four equal panels arranged left to right, showing one continuous 1.8-second opening animation for Hon, a Japanese personal reading-library web app.
 
-Keep the same folded, unprinted reading J-card centered and visually consistent in every panel. The design is modern, quiet, tactile, and editorial: deep leaf green (#276344), warm ivory paper (#f8faf4), pale mint (#d8edb7), a restrained ochre edge (#e2b94f), and fine ballpoint-blue rules (#294f85). Use crisp paper edges, generous negative space, soft natural shadows, and subtle depth; do not make it sepia or distressed.
+Use the supplied bear carrying a large open ornate book as the exact visual reference. Preserve the character, book, proportions, linework, and warm paper colors. Do not redesign the character or add any text, other characters, books, or interface details.
 
-Panel 1: the closed paper reading card rests on a warm, lightly ruled surface.
-Panel 2: show a smooth camera pan from left to right across the card, with very subtle parallax in the paper edges; the card itself remains steady.
-Panel 3: the camera pans upward as the card's upper paper flap unfolds. This is a paper page-turn, not a cassette mechanism.
-Panel 4: the camera settles on a clean, abstract home-screen composition. The green edge of the card visually leads into a search/header area; the real app content will be rendered separately.
+Show the character being lifted upward by a soft breeze from below. In panel 1, the real app's quiet reading-library home is already present in the background and a few fine, restrained wind lines begin at the bottom. In panel 2, the bear and book rise gently into view from below. In panel 3, they float upward through the center, swaying only slightly from side to side with a small, soft tilt; the ground shadow fades as the character gains height. In panel 4, the character has drifted above the top edge and completely faded away, leaving the calm, usable home screen visible.
 
-Use simple directional arrows between panels to clarify horizontal pan, then upward pan. Keep camera movement gentle, no shake, no fast zoom, and no strong perspective distortion. Leave all text areas blank; do not invent Japanese or English words, book titles, authors, numbers, book covers, user data, or recommendations. A small muted-speaker control may appear in a corner. The image is a storyboard reference only, not a finished website screenshot.
+Keep the animation warm, light, and graceful, with Hon's deep green, ivory paper, muted ochre, and pale mint palette. Use subtle depth, natural soft light, and spacious composition. The character is one transparent cutout, not a new scene or a realistic 3D render. Movement should feel like a gentle rising draft, not a fast launch, spin, shake, or dramatic flight.
 
-Avoid: cassette tapes, tape reels, playback controls, A/B sides, audio timelines, music, fictional book details, legible generated UI copy, logos rendered as text, neon gradients, glassmorphism, heavy grain, 3D spectacle, and extra decorative motion.
+The app remains visible and usable throughout; this is a transparent overlay, not an opaque splash screen. No sound, no audio controls, no dramatic camera movement, no flashing, no exaggerated motion, no generated labels or logos, no neon gradients, no glitter, and no new book content.
 ```
 
-## Handoff notes
+## Verification
 
-- Add the actual Hon wordmark and Japanese UI labels in the app after the storyboard is approved; do not rely on generated lettering.
-- Keep any sound toggle keyboard-accessible and ensure a muted state is visually clear.
-- Verify the final implementation on desktop and mobile, with normal motion and reduced motion. Check that the animation never delays interaction or repeats during in-app navigation.
+Check desktop and mobile layouts, confirm the home stays interactive during the animation, verify direct links and client-side navigation do not replay it, and test the reduced-motion version.

@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { BookMarked, BookOpen, ChartNoAxesColumn, House, Search, UserRound } from "lucide-react";
 import { useLibrary } from "@/components/LibraryProvider";
+import { AppOpeningAnimation } from "@/components/AppOpeningAnimation";
 
 const navigation = [
   { href: "/", label: "ホーム", icon: House },
@@ -16,13 +18,38 @@ const navigation = [
 export function AppShell({ title, children }: { title: string; children: React.ReactNode }) {
   const pathname = usePathname();
   const { profile, message, ready } = useLibrary();
+  const initialPathname = useRef(pathname);
+  const hasNavigated = useRef(false);
+  const openingStarted = useRef(false);
+  const [openingVisible, setOpeningVisible] = useState(false);
   const selectedNavigation = navigation.find((item) =>
     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
   );
 
+  useEffect(() => {
+    if (pathname !== initialPathname.current) hasNavigated.current = true;
+
+    if (openingVisible && pathname !== "/") {
+      setOpeningVisible(false);
+      return;
+    }
+
+    if (
+      initialPathname.current === "/" &&
+      pathname === "/" &&
+      ready &&
+      !hasNavigated.current &&
+      !openingStarted.current
+    ) {
+      openingStarted.current = true;
+      setOpeningVisible(true);
+    }
+  }, [openingVisible, pathname, ready]);
+
   return (
     <div className="app-frame">
       <a className="skip-link" href="#main-content">本文へスキップ</a>
+      {openingVisible && <AppOpeningAnimation onFinished={() => setOpeningVisible(false)} />}
       <aside className="sidebar">
         <Link className="brand" href="/" aria-label="Hon ホーム">
           <span className="brand-mark">H</span>

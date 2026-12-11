@@ -67,4 +67,4 @@ The home masthead uses `#276344` with a narrow ochre rule. Keep green for brand 
 - Respect `prefers-reduced-motion`, including disclosure transitions and the scanner animation.
 - Keep a visible keyboard focus indicator, a working “本文へスキップ” link, and a focusable main landmark. Use native buttons, links, and disclosure semantics; give icon-only controls accessible names.
 - Maintain readable contrast and touch-friendly targets at mobile sizes. Motion and visual styling must not be required to understand an action or state.
-- The planned app-opening sequence and Nano Banana storyboard prompt are documented in [docs/app-opening-animation-spec.md](./docs/app-opening-animation-spec.md). Keep it non-blocking, opt-in for sound, and reduced-motion aware.
+- The Home-only mascot lift animation and Nano Banana storyboard prompt are documented in [docs/app-opening-animation-spec.md](./docs/app-opening-animation-spec.md). Keep it non-blocking, silent, and reduced-motion aware.

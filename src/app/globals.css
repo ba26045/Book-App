@@ -1067,3 +1067,128 @@ button, input, select, textarea { font-family: inherit; }
   .jcard-record[open] .jcard-fold { animation: none; }
   .jcard-toggle svg { transition: none; }
 }
+
+.opening-animation {
+  --opening-duration: 1800ms;
+  position: fixed;
+  z-index: 11;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.opening-animation__wind {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 124px);
+  width: min(100vw, 660px);
+  height: 100%;
+  overflow: visible;
+  transform: translateX(-50%);
+  color: var(--green);
+  opacity: 0;
+}
+.opening-animation__wind path {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  stroke-width: 2;
+  opacity: .48;
+}
+.opening-animation__shadow {
+  position: absolute;
+  bottom: 14vh;
+  left: calc(50% + 124px);
+  width: 190px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(23, 63, 43, .22), transparent 72%);
+  opacity: 0;
+  transform: translateX(-50%) scale(1);
+}
+.opening-animation__mascot {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 124px);
+  width: clamp(180px, 32vw, 360px);
+  max-height: 72vh;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 16px 18px rgba(29, 43, 34, .18));
+}
+.opening-animation.is-ready .opening-animation__wind {
+  animation: opening-wind-rise var(--opening-duration) ease-out both;
+}
+.opening-animation.is-ready .opening-animation__wind path {
+  animation: opening-wind-draw var(--opening-duration) ease-out both;
+}
+.opening-animation.is-ready .opening-animation__shadow {
+  animation: opening-shadow-fade var(--opening-duration) ease-out both;
+}
+.opening-animation.is-ready .opening-animation__mascot {
+  animation: opening-mascot-lift var(--opening-duration) var(--ease-out) both;
+}
+.opening-animation__skip {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: auto;
+}
+.opening-animation__skip:hover { background: var(--green-wash); }
+
+@keyframes opening-mascot-lift {
+  0% { opacity: 0; transform: translate3d(-50%, 64vh, 0) rotate(-2deg) scale(.94); }
+  12% { opacity: 1; transform: translate3d(calc(-50% - 13px), 48vh, 0) rotate(-1.6deg) scale(.97); }
+  34% { transform: translate3d(calc(-50% + 14px), 20vh, 0) rotate(1.7deg) scale(1); }
+  56% { transform: translate3d(calc(-50% - 11px), -12vh, 0) rotate(-1.3deg) scale(1); }
+  76% { opacity: .88; transform: translate3d(calc(-50% + 8px), -48vh, 0) rotate(1deg) scale(.98); }
+  100% { opacity: 0; transform: translate3d(calc(-50% - 4px), -118vh, 0) rotate(-.5deg) scale(.95); }
+}
+@keyframes opening-wind-rise {
+  0% { opacity: 0; transform: translate(-50%, 7vh); }
+  18% { opacity: .6; }
+  76% { opacity: .38; transform: translate(-50%, -5vh); }
+  100% { opacity: 0; transform: translate(-50%, -17vh); }
+}
+@keyframes opening-wind-draw {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  16% { opacity: .48; }
+  74% { stroke-dashoffset: 0; opacity: .32; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes opening-shadow-fade {
+  0% { opacity: .7; transform: translateX(-50%) scale(1); }
+  48% { opacity: .28; transform: translateX(-50%) scale(.67); }
+  100% { opacity: 0; transform: translateX(-50%) scale(.3); }
+}
+@keyframes opening-mascot-reduced {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 880px) {
+  .opening-animation__wind,
+  .opening-animation__shadow,
+  .opening-animation__mascot { left: 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-animation.is-ready .opening-animation__mascot {
+    animation: opening-mascot-reduced 480ms ease-in-out both !important;
+  }
+  .opening-animation__wind,
+  .opening-animation__shadow { display: none; }
+}
